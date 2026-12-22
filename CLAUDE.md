@@ -76,8 +76,31 @@ O `V1__estrutura_inicial.sql` original (e-commerce, 12 tabelas) foi **descartado
 - Backup diário do banco + semanal da Hostinger.
 - Domínio `.com.br` no registro.br.
 
+## Estado atual do front (o que já existe)
+- **Projeto:** Angular 22.3, zoneless, testes com Vitest, PrimeNG 22.1 + `@primeuix/themes`. Branches: trabalho na `develop`, estável na `main` (padrão no GitHub), merge via Pull Request.
+- **Tema (feito):**
+  - `src/styles/_tokens.scss` — todos os tokens do design system como CSS custom properties (`--royal`, `--esp-4`, `--raio-md`...). Componentes usam sempre `var(--token)`, nunca hex solto.
+  - `src/styles.scss` — só o global: `@use 'styles/tokens'`, reset leve, tipografia base (Nunito no corpo, Fredoka + royal nos títulos), foco visível ciano, `prefers-reduced-motion`.
+  - `src/index.html` — `lang="pt-BR"`, título/descrição da loja, Google Fonts (Fredoka, Nunito, Caveat) com `preconnect` e `display=swap`.
+  - `src/app/tema-primeng.ts` — preset `definePreset(Aura, …)`: escala `primary` 50–950 com o royal no 600 e raios da marca. Obs.: o tipo do PrimeNG não aceita paletas novas em `primitive` (ex.: `royal`); a escala vai direto em `semantic.primary`.
+  - `app.config.ts` — `providePrimeNG({ theme: { preset, options: { darkModeSelector: '.modo-escuro' } } })` (site sempre claro).
+- **Rotas (`app.routes.ts`, todas com `loadComponent` = lazy loading e `title`):** `''` → `Home` (ainda placeholder), `estilo` → `Estilo`, `**` → redireciona para `''`.
+- **`/estilo` (guia de estilo):** `features/estilo/` mostra tipografia, cores e botões rodando no site real, para validar com a dona. **Regra: todo componente novo ganha um exemplo nesta página.** Em produção: acessível por link, fora do menu e com `noindex`.
+- `app.html` é só a moldura (`<router-outlet />`).
+- Componentes já gerados e ainda vazios: `core/layout/{header,footer,whatsapp-button}`, `features/{home,catalogo,produto}`, `shared/components/{product-card,occasion-card,tag}`.
+- Lições: PowerShell 5 corrompe acentos ao copiar arquivos (lê como ANSI) — use as ferramentas de arquivo ou `-Encoding utf8`; o aviso de orçamento do bundle (500 kB) sumiu com o lazy loading — não aumentar o limite.
+
+## Próximo passo: layout
+Montar a moldura que aparece em todas as páginas, em volta do `<router-outlet />` no `app.html`:
+1. **Header** (`core/layout/header`): logo (por enquanto a imagem do cartão, até chegar o vetorial), busca que leva para `/c/todos?busca=...`, menu de categorias em royal e faixa colorida (`ps-faixas`) — ver componente SiteHeader do design system. Responsivo: busca em segunda linha e menu com rolagem horizontal no celular.
+2. **Footer** (`core/layout/footer`): nome, slogan, endereço (Nossa Senhora da Salete, Criciúma - SC), links de contato/Instagram (`@pintandooseteloja`, conforme o cartão da loja).
+3. **Botão do WhatsApp** (`core/layout/whatsapp-button`): flutuante, cor `--whatsapp`, abre `wa.me` com a mensagem geral.
+4. **Constante de configuração** com número e mensagens do WhatsApp (ver seção WhatsApp) — num único lugar, ex.: `core/config/loja.ts`, já pensando no serviço que monta o link por produto.
+5. Adicionar exemplos dos novos componentes no `/estilo`.
+Antes de implementar: explicar a arquitetura (por que em `core/`, `RouterLink`, `input()`, acessibilidade do botão flutuante) e esperar o pedido.
+
 ## Plano de desenvolvimento
-1. **Front do catálogo** (em andamento): estrutura de pastas gerada → tema do design system (tokens, fontes, PrimeNG) → layout (header, footer, botão WhatsApp) → modelos TS → `ProdutoService` com dados mock → telas: home → listagem `/c/:slug` com busca → produto `/p/:slug` com botão do WhatsApp.
+1. **Front do catálogo** (em andamento): ~~estrutura de pastas~~ → ~~tema do design system~~ → ~~rota `/estilo`~~ → **layout (próximo)** → modelos TS → `ProdutoService` com dados mock → telas: home → listagem `/c/:slug` com busca → produto `/p/:slug` com botão do WhatsApp.
 2. Back do catálogo: Spring + Flyway + `GET /api/produtos`, `/api/categorias`; front troca mock pela API (proxy `/api` no `ng serve`).
 3. Admin: login da dona + CRUD de produtos, categorias e upload de fotos (Cloudinary), pensado para celular.
 4. SEO: meta tags por produto, sitemap.
