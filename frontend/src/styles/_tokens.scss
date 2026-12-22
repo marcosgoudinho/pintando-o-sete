@@ -1,0 +1,63 @@
+// =============================================================
+// Tokens do design system Pintando o Se7e
+// Fonte da verdade: https://claude.ai/artifact/6EtTCrH1Sragf589d3m3aG
+//
+// São CSS custom properties (--nome), não variáveis SCSS ($nome):
+// existem no navegador, então componentes, PrimeNG e DevTools
+// enxergam o mesmo valor. Use sempre var(--nome), nunca o hex solto.
+// =============================================================
+
+:root {
+  // ---------- Cores da marca (logo e fachada) ----------
+  --royal: #2e4a9e;          // principal: títulos, links, preços, cabeçalho
+  --royal-escuro: #1e2f6e;   // hover/pressionado do royal, rodapé
+  --laranja: #ee5a28;        // decoração e ícones. NUNCA texto pequeno
+  --laranja-forte: #c8441a;  // botão de ação principal ("Quero esse")
+  --ciano: #12b4ea;          // detalhes e anel de foco
+  --amarelo: #f7c21b;        // detalhes, tag "Novo" (texto em tinta)
+  --verde: #7dc242;          // detalhes
+  --azul-fachada: #5b95cc;   // faixas decorativas, sem texto por cima
+
+  // ---------- Pastéis (fundos de foto e de seção) ----------
+  --lilas: #d9c9f0;
+  --rosa: #f9cfcf;
+  --menta: #c8efe6;
+  --creme: #fdebc0;
+
+  // ---------- Neutros ----------
+  --fundo: #ffffff;          // fundo da página (paredes brancas da loja)
+  --superficie: #f5f6fb;     // áreas secundárias (filtros, admin)
+  --borda: #dde1ee;          // divisórias
+  --borda-forte: #8a93b5;    // borda de inputs (contraste 3:1)
+  --tinta: #1e2a5a;          // texto principal (azul-marinho, não preto)
+  --tinta-suave: #5a6283;    // texto secundário
+  --whatsapp: #1faf54;       // só o botão de WhatsApp
+  --erro: #c62828;
+
+  // ---------- Tipografia ----------
+  --font-display: 'Fredoka', 'Baloo 2', system-ui, sans-serif; // títulos
+  --font-corpo: 'Nunito', system-ui, sans-serif;               // texto
+  --font-bilhete: 'Caveat', 'Segoe Print', cursive;            // toque manuscrito
+
+  // ---------- Espaçamento ----------
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-6: 24px;
+  --esp-8: 32px;
+  --esp-12: 48px;
+
+  // ---------- Cantos ----------
+  --raio-sm: 8px;     // inputs
+  --raio-md: 16px;    // cards
+  --raio-lg: 28px;    // blocos grandes, banners
+  --raio-pill: 999px; // botões, tags, busca
+
+  // ---------- Sombras ----------
+  --sombra-card: 0 2px 10px rgba(30, 42, 90, 0.08);
+  --sombra-adesivo: 0 4px 0 var(--royal); // efeito "adesivo" do logo
+
+  // ---------- Layout ----------
+  --largura-max: 1120px;
+}

@@ -1,1 +1,70 @@
-/* You can add global styles to this file, and also import other style files */
+// =============================================================
+// Estilos GLOBAIS — valem para o site inteiro.
+// Regra: aqui só o básico (tokens, reset, tipografia base).
+// Cada componente estiliza a si mesmo no próprio .scss.
+// =============================================================
+
+@use 'styles/tokens';
+
+// ---------- Reset leve ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box; // largura inclui padding e borda: layout previsível
+}
+
+body,
+h1, h2, h3, h4,
+p,
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+// ---------- Base ----------
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--font-corpo);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--royal);
+  line-height: 1.15;
+}
+
+h1 { font-size: 2.25rem; font-weight: 700; }
+h2 { font-size: 1.75rem; font-weight: 600; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+
+a {
+  color: var(--royal);
+}
+
+// Foco visível para quem navega pelo teclado (acessibilidade)
+:focus-visible {
+  outline: 3px solid var(--ciano);
+  outline-offset: 2px;
+}
+
+// Quem pede menos movimento no sistema não vê animações
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

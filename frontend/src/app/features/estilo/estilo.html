@@ -1,0 +1,40 @@
+﻿<!-- Guia de estilo: vitrine do design system rodando no site real.
+     Cada componente novo do projeto deve ganhar um exemplo aqui. -->
+<main class="estilo">
+  <header class="estilo__topo">
+    <p class="bilhete">guia de estilo</p>
+    <h1>Pintando o Se7e</h1>
+    <p class="suave">Cores, fontes e componentes do site. Tudo aqui vem do design system.</p>
+  </header>
+
+  <section>
+    <h2>Tipografia</h2>
+    <div class="tipos">
+      <h1>Presentes criativos e afetivos</h1>
+      <h2>Para qual ocasião?</h2>
+      <h3>Caneca Super Mãe</h3>
+      <p>Texto em Nunito, na cor tinta. <span class="suave">Texto secundário em tinta-suave.</span></p>
+      <p class="bilhete">feito com carinho</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cores</h2>
+    <div class="cores">
+      @for (cor of cores; track cor) {
+        <div class="cor" [style.background]="'var(--' + cor + ')'">
+          <span>{{ cor }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2>Botões</h2>
+    <div class="botoes">
+      <button class="btn-nosso">Quero esse</button>
+      <p-button label="Botão do PrimeNG" />
+      <p-button label="PrimeNG contorno" [outlined]="true" />
+    </div>
+  </section>
+</main>

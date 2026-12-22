@@ -1,0 +1,77 @@
+.estilo {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: var(--esp-12) var(--esp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-12);
+
+  section > h2 {
+    margin-bottom: var(--esp-4);
+    padding-bottom: var(--esp-2);
+    border-bottom: 2px solid var(--borda);
+  }
+}
+
+.estilo__topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.tipos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+.suave {
+  color: var(--tinta-suave);
+}
+
+.bilhete {
+  font-family: var(--font-bilhete);
+  font-size: 1.6rem;
+  color: var(--laranja-forte);
+}
+
+.cores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--esp-3);
+}
+
+.cor {
+  height: 80px;
+  border-radius: var(--raio-md);
+  border: 1px solid var(--borda);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--esp-2);
+
+  span {
+    background: #fff;
+    border-radius: var(--raio-pill);
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-4);
+}
+
+.btn-nosso {
+  font: 700 16px/1 var(--font-corpo);
+  padding: 14px 26px;
+  border: 0;
+  border-radius: var(--raio-pill);
+  background: var(--laranja-forte);
+  color: #fff;
+  box-shadow: 0 4px 0 #8f2f10;
+  cursor: pointer;
+}
